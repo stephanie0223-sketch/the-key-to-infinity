@@ -124,7 +124,8 @@ dd ol{margin:0;padding-left:1.25em}dd ol li+li{margin-top:2px}dd span{display:bl
 .split div:nth-child(3){flex:20;background:var(--soft)}
 .abil{margin-top:16px;border:1px solid #cfd6cc;border-bottom:0;background:#fff;font-size:15px}
 .abil>div{display:grid;grid-template-columns:7.5em 1fr 1fr;border-bottom:1px solid #cfd6cc}
-.abil h3{padding:12px 14px;background:var(--soft);color:var(--deep);font-size:16px}.abil p{padding:12px 14px;border-left:1px solid #cfd6cc}.abil p b,.abil p a{display:block}.abil p b{color:var(--deep)}.abil p a{margin-top:4px;font-weight:700}
+.abil h3{padding:12px 14px;background:var(--soft);color:var(--deep);font-size:16px}.abil p{padding:12px 14px;border-left:1px solid #cfd6cc}.abil p a{display:block;margin-top:4px;font-weight:700}
+.abil .hd{background:var(--soft);color:var(--deep);font-weight:700}.abil .hd>*{padding:10px 14px}.abil .hd b{border-left:1px solid #cfd6cc}
 .grp{margin-top:30px;padding-bottom:8px;font-size:20px;color:var(--deep)}
 .path{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}
 .path h3{padding-top:10px;border-top:4px solid var(--green)}
@@ -149,7 +150,7 @@ footer p+p{margin-top:6px}
  .item,.year li{grid-template-columns:1fr}
  .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
  .path{grid-template-columns:1fr}
- .abil>div{grid-template-columns:1fr}.abil p{border-left:0;border-top:1px solid #cfd6cc}
+ .abil>div{grid-template-columns:1fr 1fr}.abil .hd span{display:none}.abil .hd b:nth-child(2),.abil p:nth-child(2){border-left:0}.abil h3{grid-column:1/-1;padding:8px 12px;background:#f0f5ee;border-bottom:1px solid #cfd6cc}.abil p,.abil .hd>*{padding:10px 12px}
  nav.bar a{padding:0 9px}nav.bar .logo{width:34px}nav.bar a:first-child{font-size:15px}
 }
 </style>
@@ -398,7 +399,7 @@ document.addEventListener('click',e=>{
 $('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
 document.querySelectorAll('[data-updated]').forEach(e=>e.textContent=D.updated.replace(/-/g,'/'));
 $('steps').innerHTML=D.toeic.map(s=>`<li><div class="barx"><i class="num" style="width:${s.score/9.9}%">${s.score}</i></div><span><b>${esc(s.school)}</b>　${esc(s.unlock)}</span></li>`).join('');
-$('abil').innerHTML=D.ability.map(a=>`<div><h3>${esc(a.skill)}</h3><p><b>以後要具備</b>${esc(a.future)}</p><p><b>現在先做</b>${esc(a.now)}<a href="#hs/${encodeURIComponent(a.skill)}">看能練這項的活動</a></p></div>`).join('');
+$('abil').innerHTML='<div class="hd"><span>能力</span><b>以後要具備</b><b>現在先做</b></div>'+D.ability.map(a=>`<div><h3>${esc(a.skill)}</h3><p>${esc(a.future)}</p><p>${esc(a.now)}<a href="#hs/${encodeURIComponent(a.skill)}">看能練這項的活動</a></p></div>`).join('');
 $('path').innerHTML=D.path.map(p=>`<div><h3>${esc(p.stage)}</h3><ul>${p.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
 $('year').innerHTML=D.yearly.map(y=>`<li><b class="num">${esc(y.when)}</b><div><b>${esc(y.title)}</b><small>${esc(y.detail)}　<a href="${link(y.url)}" target="_blank" rel="noopener">看最近一屆</a></small></div></li>`).join('');
 addEventListener('hashchange',show);show();
