@@ -122,6 +122,10 @@ dd ol{margin:0;padding-left:1.25em}dd ol li+li{margin-top:2px}dd span{display:bl
 .split div:nth-child(1){flex:60;background:#a9c6a6;color:var(--ink)}
 .split div:nth-child(2){flex:20;background:#f0dcc0;color:#33200a}
 .split div:nth-child(3){flex:20;background:var(--soft)}
+.abil{margin-top:16px;border:1px solid #cfd6cc;border-bottom:0;background:#fff;font-size:15px}
+.abil>div{display:grid;grid-template-columns:7.5em 1fr 1fr;border-bottom:1px solid #cfd6cc}
+.abil h3{padding:12px 14px;background:var(--soft);color:var(--deep);font-size:16px}.abil p{padding:12px 14px;border-left:1px solid #cfd6cc}.abil p b,.abil p a{display:block}.abil p b{color:var(--deep)}.abil p a{margin-top:4px;font-weight:700}
+.grp{margin-top:30px;padding-bottom:8px;font-size:20px;color:var(--deep)}
 .path{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}
 .path h3{padding-top:10px;border-top:4px solid var(--green)}
 .path ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
@@ -140,11 +144,12 @@ footer p+p{margin-top:6px}
  .who{display:grid}.who a{min-height:46px;padding:0 8px;font-size:16px}
  .intro h1{margin-top:14px;font-size:27px}.intro p{display:none}
  .pick{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding-inline:16px;scrollbar-width:none}
- .deckbox{margin-top:18px}.deck{height:372px}.card{padding:20px}.card h2{font-size:28px}
+ .deckbox{margin-top:18px}.deck{height:372px}.uni .deck{height:450px}.card{padding:20px}.card h2{font-size:28px}
  .do{margin-top:22px}.mine{margin-top:26px}
  .item,.year li{grid-template-columns:1fr}
  .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
  .path{grid-template-columns:1fr}
+ .abil>div{grid-template-columns:1fr}.abil p{border-left:0;border-top:1px solid #cfd6cc}
  nav.bar a{padding:0 9px}nav.bar .logo{width:34px}nav.bar a:first-child{font-size:15px}
 }
 </style>
@@ -152,7 +157,7 @@ footer p+p{margin-top:6px}
 <body>
 
 <main id="home" hidden>
-  <div class="top wrap"><b lang="en"><svg class="logo" viewBox="0 0 100 40" aria-hidden="true"><path d="M56.0 20.0L55.3 24.1L53.5 27.6L51.0 30.0L48.0 31.3L45.0 31.5L42.3 30.8L39.7 29.6L37.4 28.0L35.4 26.2L33.5 24.2L31.7 22.1L30.0 20.0L28.3 17.9L26.5 15.8L24.6 13.8L22.6 12.0L20.3 10.4L17.7 9.2L15.0 8.5L12.0 8.7L9.0 10.0L6.5 12.4L4.7 15.9L4.0 20.0L4.7 24.1L6.5 27.6L9.0 30.0L12.0 31.3L15.0 31.5L17.7 30.8L20.3 29.6L22.6 28.0L24.6 26.2L26.5 24.2L28.3 22.1L30.0 20.0L31.7 17.9L33.5 15.8L35.4 13.8L37.4 12.0L39.7 10.4L42.3 9.2L45.0 8.5L48.0 8.7L51.0 10.0L53.5 12.4L55.3 15.9Z M56 20H95V31M81 20V29"/></svg>The Key to Infinity</b><span>高中職・大學機會，<span class="num" data-updated></span> 更新</span></div>
+  <div class="top wrap"><b lang="en"><svg class="logo" viewBox="0 0 100 40" aria-hidden="true"><path d="M56.0 20.0L55.3 24.1L53.5 27.6L51.0 30.0L48.0 31.3L45.0 31.5L42.3 30.8L39.7 29.6L37.4 28.0L35.4 26.2L33.5 24.2L31.7 22.1L30.0 20.0L28.3 17.9L26.5 15.8L24.6 13.8L22.6 12.0L20.3 10.4L17.7 9.2L15.0 8.5L12.0 8.7L9.0 10.0L6.5 12.4L4.7 15.9L4.0 20.0L4.7 24.1L6.5 27.6L9.0 30.0L12.0 31.3L15.0 31.5L17.7 30.8L20.3 29.6L22.6 28.0L24.6 26.2L26.5 24.2L28.3 22.1L30.0 20.0L31.7 17.9L33.5 15.8L35.4 13.8L37.4 12.0L39.7 10.4L42.3 9.2L45.0 8.5L48.0 8.7L51.0 10.0L53.5 12.4L55.3 15.9Z M56 20H95V31M81 20V29"/></svg>The Key to Infinity</b><span>高中職・大學機會，競賽營隊 <span class="num" data-updated></span> 更新</span></div>
   <div class="stage wrap">
     <div class="intro">
       <nav class="who" aria-label="選擇身分"><a href="#home">我是高中職生</a><a href="#home/uni">我是大學生</a></nav>
@@ -179,6 +184,15 @@ footer p+p{margin-top:6px}
 
   <div id="uniTop" hidden>
     <section class="wrap">
+      <h2>五種能力，現在就能開始練</h2>
+      <div class="abil" id="abil"></div>
+    </section>
+    <section class="alt"><div class="wrap">
+      <h2>從高一開始，可以這樣累積</h2>
+      <p style="margin-top:6px">這是依照各校門檻整理的準備建議，不是學校規定。</p>
+      <div class="path" id="path"></div>
+    </div></section>
+    <section class="wrap">
       <h2>同樣申請交換，多益 750 分以上才拿得到台科大的獎學金</h2>
       <p style="margin-top:6px">下面是台科大和北科大國際處公布的多益門檻。長條是分數佔滿分 990 的比例。</p>
       <ol class="steps" id="steps"></ol>
@@ -191,11 +205,6 @@ footer p+p{margin-top:6px}
       <p style="margin-top:14px"><b>其他學校怎麼算：</b>高科大看第一志願和專業合不合 50%、外語 30%、在校成績 20%。屏科大看語言 30%、在校成績 30%、讀書計畫 25%、自傳和其他表現 15%。雲科大先看門檻：學業 75 分以上或班排名前 50%，操行 80 分以上，外語達到對方學校標準。</p>
       <p class="src">來源：<a href="https://www.oia.ntust.edu.tw/p/406-1060-151787,r1.php?Lang=zh-tw" target="_blank" rel="noopener">台科大 116-1 學期交換學生甄選簡章</a></p>
     </div></section>
-    <section class="wrap">
-      <h2>從高一開始，可以這樣累積</h2>
-      <p style="margin-top:6px">這是依照上面的門檻整理的準備建議，不是學校規定。</p>
-      <div class="path" id="path"></div>
-    </section>
   </div>
 
   <section class="wrap" id="listSec">
@@ -214,7 +223,7 @@ footer p+p{margin-top:6px}
     <ul class="year" id="year"></ul>
   </div></section>
 
-  <footer><div class="wrap"><p>資料更新於 <span class="num" data-updated></span>。報名前請以主辦單位最新簡章為準。</p><p>Stephanie's English Lab</p></div></footer>
+  <footer><div class="wrap"><p id="foot"></p><p>Stephanie's English Lab</p></div></footer>
 </div>
 
 <script src="data.js"></script>
@@ -234,6 +243,7 @@ let view='hs',f='all',skill='',q='',want='';
 let who='hs',topic='all',at=0,deck=[];
 
 function state(x){
+  if(x.season)return{k:'ref',s:1};
   const e=T(x.deadline),o=T(x.opens?x.opens+'T00:00:00+08:00':null),n=now();
   if(!e&&x.rolling)return x.ends&&T(x.ends)<n?{k:'over',s:4}:{k:'open',s:x.ends?1:1.5,e0:T(x.ends),left:99};
   if(!e)return{k:'tba',s:3};
@@ -251,6 +261,7 @@ const match=(x)=>(f==='all'||(f==='fav'?fav.has(x.id):x.kind.endsWith(f)||x.scho
   &&(!q||JSON.stringify([x.title,x.org,x.desc,x.who,x.need,x.how,x.prep,x.skills]).toLowerCase().includes(q.toLowerCase()));
 
 function when(x,t){
+  if(t.k==='ref')return`<b>${esc(x.season)}</b>`;
   if(t.k==='tba')return`<b>${esc(x.expectShort||'待公告')}</b><span>${esc(x.expect||'')}</span>`;
   if(!t.e)return`<b style="font-size:19px">${esc(x.rolling)}</b><em>${t.k==='over'?'已截止':'開放中'}</em>`;
   const b=`<b class="num">${md(t.e)}</b><span>星期${wk(t.e)}${x.deadline.length>10?' '+x.deadline.slice(11,16):''} 截止</span>`;
@@ -264,15 +275,14 @@ function cal(x,t){
 function row({x,t}){
   const sp=a=>a.filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
   const full=(d,s)=>`${d.getFullYear()}/${md(d)}（${wk(d)}）${s&&s.length>10?s.slice(11,16):''}`;
-  const time=t.e?(t.o?`報名：${full(t.o)} 到 ${full(t.e,x.deadline)}`:`報名截止：${full(t.e,x.deadline)}`):x.rolling?`報名：${x.rolling}`:`報名：${x.expectShort}（${x.expect||'日期未公布'}）`;
+  const time=t.k==='ref'?'每年時間：'+x.season:t.e?(t.o?`報名：${full(t.o)} 到 ${full(t.e,x.deadline)}`:`報名截止：${full(t.e,x.deadline)}`):x.rolling?`報名：${x.rolling}`:`報名：${x.expectShort}（${x.expect||'日期未公布'}）`;
   const game=x.kind==='比賽',a=(u,s)=>`<a href="${link(u)}" target="_blank" rel="noopener">${s}</a>`;
-  const d=[['參加條件',sp([x.who,x.need])],[game?'比賽辦法':x.kind==='營隊'?'活動辦法':'申請辦法',`<ol>${(x.how||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`],
-    ['日期時間',sp([time,x.date])],[game||view==='hs'?'獎金':'獎補助',sp([x.prize])],['費用',sp([x.fee])],['連結',a(x.url,'活動公告')+(x.rule?'　'+a(x.rule,'完整規定'):'')+(x.apply&&t.k!=='over'?'　'+a(x.apply,'報名表'):'')]].filter(r=>r[1]);
-  const cls=t.k==='over'?'over':t.k==='tba'||t.k==='later'?'wait':t.left<=14?'hot':'';
+  const d=[...(x.able?[['以後要具備',sp([x.able])],['現在先做',sp([x.prep])]]:[]),['參加條件',sp([x.who,x.need])],[game?'比賽辦法':x.kind==='營隊'?'活動辦法':'申請辦法',`<ol>${(x.how||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`],
+    ['日期時間',sp([time,x.ref&&'參考：'+x.ref,x.date])],[game||view==='hs'?'獎金':'獎補助',sp([x.prize])],['費用',sp([x.fee])],['連結',a(x.url,'活動公告')+(x.rule?'　'+a(x.rule,'完整規定'):'')+(x.apply&&t.k!=='over'?'　'+a(x.apply,x.able?'最近一次的報名頁':'報名表'):'')]].filter(r=>r[1]);
+  const cls=t.k==='over'?'over':t.k==='tba'||t.k==='later'||t.k==='ref'?'wait':t.left<=14?'hot':'';
   return`<article class="item ${cls}" id="i-${esc(x.id)}"><div class="when">${when(x,t)}</div><div>
    <span class="org">${esc(x.kind)}｜${esc(x.org)}</span>${x.hook?`<p class="hook">${phr(x.hook)}</p>`:''}<h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
    <dl>${d.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
-   ${x.prep?`<p class="prep"><b>高中職先準備：</b>${esc(x.prep)}</p>`:''}
    ${x.note?`<p class="note">${esc(x.note)}</p>`:''}
    ${(x.skills||[]).length?`<div class="skills" aria-label="${view==='hs'?'練到的實力':'去練這些實力'}">${x.skills.map(s=>`<a class="skill" href="#hs/${encodeURIComponent(s)}">${view==='hs'?'':'去練：'}${esc(s)}</a>`).join('')}</div>`:''}
    <div class="acts">${t.e&&t.k!=='over'?`<a href="${esc(cal(x,t))}" target="_blank" rel="noopener">加到 Google 日曆</a>`:''}<button type="button" data-fav="${esc(x.id)}" aria-pressed="${fav.has(x.id)}">${fav.has(x.id)?'已收藏，點我取消':'收藏'}</button></div>
@@ -280,30 +290,34 @@ function row({x,t}){
 }
 function list(){
   const a=sorted(D[view].filter(match)),n=a.filter(r=>r.t.k==='open').length;
-  $('count').innerHTML=(skill?`正在看能練「${esc(skill)}」的機會。<a href="#hs">看全部</a>　`:'')+`共 ${a.length} 個，現在可以報名的有 ${n} 個`;
-  $('list').innerHTML=a.map(row).join('')||`<p class="empty">${f==='fav'?'還沒有收藏。看到有興趣的，點「收藏」就會出現在這裡。':'這個條件下目前沒有機會，換個條件看看。'}</p>`;
+  $('count').innerHTML=(skill?`正在看能練「${esc(skill)}」的機會。<a href="#hs">看全部</a>　`:'')+`共 ${a.length} 個${view==='hs'?`，現在可以報名的有 ${n} 個`:''}`;
+  const gs=view==='uni'?GROUP.map(([l,k])=>{const m=a.filter(r=>k.includes(r.x.kind)).sort((a,b)=>order(a.x)-order(b.x));return m.length?`<h3 class="grp">${l}</h3>`+m.map(row).join(''):''}).join(''):a.map(row).join('');
+  $('list').innerHTML=gs||`<p class="empty">${f==='fav'?'還沒有收藏。看到有興趣的，點「收藏」就會出現在這裡。':'這個條件下目前沒有機會，換個條件看看。'}</p>`;
   $('chips').innerHTML=FIL[view].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
 }
+const GROUP=[['出國交換',['交換','雙聯學位','校內交流']],['電機系實習',['實習']],['海外課程、實習與獎學金',['海外課程','海外實習','海外研習團','獎學金','計畫']],['競賽與研究',['比賽','研究計畫']]];
+const order=x=>GROUP.flatMap(g=>g[1]).indexOf(x.kind);
 const TOPIC={hs:[['all','全部'],['ee','電機電子'],['en','英文'],['比賽','比賽'],['營隊','營隊']],uni:[['all','全部'],['交換','交換'],['實習','實習'],['台科大','台科大'],['北科大','北科大'],['雲科大','雲科大'],['高科大','高科大'],['屏科大','屏科大'],['各校','各校都能申請']]};
 const saveFav=()=>{try{localStorage.setItem('fav',JSON.stringify([...fav]))}catch{}};
 const tone=x=>who==='hs'?(x.fields[0]==='ee'?'c1':x.fields[0]==='intl'?'c2':''):(x.school==='台科大'?'c1':x.school==='各校'?'c2':'');
 function card({x,t},i){
-  const time=t.k==='later'?`${md(t.o)} 開放報名`:t.e?`${md(t.e)} 截止`:t.k==='tba'?(x.expectShort.startsWith('依')?'':'預計 ')+x.expectShort:x.rolling;
+  const time=t.k==='ref'?x.season:t.k==='later'?`${md(t.o)} 開放報名`:t.e?`${md(t.e)} 截止`:t.k==='tba'?(x.expectShort.startsWith('依')?'':'預計 ')+x.expectShort:x.rolling;
   const left=t.k==='open'&&t.e?leftTxt(t.left):'';
   return`<article class="card ${tone(x)} ${i?'b'+i:''}" ${i?'aria-hidden="true" inert':''}>
    <div class="t"><span>${left?`<b class="num">${left}</b>，`:''}<span class="num">${esc(time)}</span></span><span>${esc(x.school||x.kind)}</span></div>
    <h2>${phr(x.hook||x.desc)}</h2><h3>${esc(x.title)}</h3>
-   <div class="w"><b>${who==='hs'?'誰能參加':'高中職先準備'}</b><span>${esc(who==='hs'?x.who:x.prep)}</span></div>
+   ${x.able?`<div class="w"><b>以後要具備</b><span>${esc(x.able)}</span></div>`:''}<div class="w"><b>${who==='hs'?'誰能參加':'現在先做'}</b><span>${esc(who==='hs'?x.who:x.prep)}</span></div>
    <a href="#${who}" data-go="${esc(x.id)}" draggable="false">看完整辦法</a><span class="stamp" aria-hidden="true"></span></article>`;
 }
 function home(){
   const hs=who==='hs',n=D[who].filter(x=>state(x).k==='open').length;
   $('home').classList.toggle('uni',!hs);
   document.querySelectorAll('.who a').forEach((a,i)=>i===(hs?0:1)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('hTitle').innerHTML=phr(hs?`有 ${n} 個機會，你現在就能報名`:'大學的這些機會，高中職就能開始準備');
-  $('hLead').textContent=hs?'一張卡一個機會。有興趣就往右滑收藏，沒興趣往左滑。':'交換、實習、獎學金都有門檻。每張卡都寫了現在可以先練什麼。';
+  $('hTitle').innerHTML=phr(hs?`有 ${n} 個機會，你現在就能報名`:'你以後想做什麼，現在就能開始準備');
+  $('hLead').textContent=hs?'一張卡一個機會。有興趣就往右滑收藏，沒興趣往左滑。':'每張卡是一個大學階段的機會，寫著以後要具備什麼能力、現在可以先做什麼。';
   $('pick').innerHTML=TOPIC[who].map(([k,l])=>`<button type="button" data-topic="${k}" aria-pressed="${topic===k}">${l}</button>`).join('');
   deck=sorted(D[who].filter(x=>topic==='all'||x.kind.endsWith(topic)||x.school===topic||(x.fields||[]).includes(topic))).filter(r=>r.t.k!=='over');
+  if(!hs)deck.sort((a,b)=>order(a.x)-order(b.x));
   draw();
 }
 function mineBox(){
@@ -363,10 +377,11 @@ function show(){
   if(skill)f='all';
   document.querySelectorAll('nav.bar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const hs=h==='hs',open=sorted(D[h]).filter(r=>r.t.k==='open').length;
-  $('title').textContent=hs?`現在有 ${open} 個機會可以報名`:'想去交換，先看懂門檻';
-  $('lead').textContent=hs?'電機電子、英文的競賽與營隊，最快截止的排最前面。每一項都標了能練到什麼實力。':'台科大、北科大、雲科大、高科大、屏科大的交換和電機系實習，加上各校學生都能申請的計畫。每一項都寫了高中職可以先準備什麼。';
-  $('listTitle').textContent=hs?'依截止日排列':'大學階段的機會';
+  $('title').innerHTML=phr(hs?`現在有 ${open} 個機會可以報名`:'以後要具備什麼能力，現在要做什麼');
+  $('lead').textContent=hs?'電機電子、英文的競賽與營隊，最快截止的排最前面。每一項都標了能練到什麼實力。':'交換、實習、競賽和獎學金，是大學才會遇到的機會，但準備從高中職就開始。這一頁會一直放在這裡，規劃未來時隨時回來看。';
+  $('listTitle').textContent=hs?'依截止日排列':'大學階段有哪些機會';
   $('uniTop').hidden=hs;$('yearSec').hidden=!hs;
+  $('foot').textContent=hs?`競賽和營隊每週五更新，最近一次 ${D.updated.replace(/-/g,'/')}。報名前請以主辦單位最新簡章為準。`:'這一頁長期保留，條件和時間整理於 2026 年 12 月。之後可能調整，申請前請看學校最新公告。';
   list();scrollTo(0,0);
   if(skill)$('listSec').scrollIntoView();
 }
@@ -383,6 +398,7 @@ document.addEventListener('click',e=>{
 $('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
 document.querySelectorAll('[data-updated]').forEach(e=>e.textContent=D.updated.replace(/-/g,'/'));
 $('steps').innerHTML=D.toeic.map(s=>`<li><div class="barx"><i class="num" style="width:${s.score/9.9}%">${s.score}</i></div><span><b>${esc(s.school)}</b>　${esc(s.unlock)}</span></li>`).join('');
+$('abil').innerHTML=D.ability.map(a=>`<div><h3>${esc(a.skill)}</h3><p><b>以後要具備</b>${esc(a.future)}</p><p><b>現在先做</b>${esc(a.now)}<a href="#hs/${encodeURIComponent(a.skill)}">看能練這項的活動</a></p></div>`).join('');
 $('path').innerHTML=D.path.map(p=>`<div><h3>${esc(p.stage)}</h3><ul>${p.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
 $('year').innerHTML=D.yearly.map(y=>`<li><b class="num">${esc(y.when)}</b><div><b>${esc(y.title)}</b><small>${esc(y.detail)}　<a href="${link(y.url)}" target="_blank" rel="noopener">看最近一屆</a></small></div></li>`).join('');
 addEventListener('hashchange',show);show();

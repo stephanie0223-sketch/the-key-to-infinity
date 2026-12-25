@@ -1,9 +1,12 @@
 # The Key to Infinity：高中職・大學機會 APP
 
-給學生看的網頁 APP。入口分「高中職生」和「大學生」。大學生頁的用意是讓高中職生知道：要拿到大學的機會，現在該累積什麼實力。
+給學生看的網頁 APP。入口分「高中職生」和「大學生」。兩頁的性質不同（老師指定）：
+
+- **高中職（`hs`、`yearly`）**：營隊和比賽有時間性，每週五更新，還沒截止的繼續留著。
+- **大學生（`uni`、`ability`、`toeic`、`path`）**：生涯規劃的參考，讓本班學生隨時查得到以後要具備什麼能力、現在要做什麼。**固定保留，每週更新不新增、不刪除、不替換**，老師開口才改。
 
 - `index.html`：畫面，平常不用改。
-- `data.js`：**每週只改這個檔**。
+- `data.js`：**每週只改這個檔的 `hs`、`yearly` 和 `updated`**。
 - `check.js`：`node check.js` 檢查資料；`node check.js --links` 再檢查連結。
 - 線上網址：https://stephanie0223-sketch.github.io/the-key-to-infinity/
 - 正本是這個 GitHub 專案的 `main` 分支。推送到 `main` 後，GitHub Pages 會在幾分鐘內更新網站。
@@ -15,17 +18,15 @@
    - 高中職電機電子：獎金獵人 bhuntr.com、各科大與大學電機電子資工系、電機與電子群科中心、教育部、國教署、勞動部技能競賽、科教館、半導體公司。
    - 高中職英文：演講、簡報、寫作、單字、配音、辯論、外交小尖兵、文藻、國教署競賽、國際徵文。
    - 營隊：寒假前（11–1 月）找寒假營，4–6 月找暑假營。
-   - 台科大國際處 https://www.oia.ntust.edu.tw/p/403-1060-1-1.php?Lang=zh-tw （看前三頁）
-   - 北科大國際處 https://oia.ntut.edu.tw/p/403-1032-1151-1.php?Lang=zh-tw
-   - 雲科大國際處 https://tdx.yuntech.edu.tw/index.php/newsclass/2020-03-05-07-13-34
-   - 高科大國際處 https://oia.nkust.edu.tw/unit-4-304-21.html
-   - 屏科大交換學生頁 https://oia2.npust.edu.tw/zh/cooperation/%E4%BA%A4%E6%8F%9B%E5%AD%B8%E7%94%9F-2/ （頁面上的 Google 試算表列出各校截止日，`npust-exchange` 的 `date` 每週照表更新，過期的拿掉）
-   - 五校電機系實習：每月第一個週五重看 `kind` 是「實習」那五筆的 `url` 和 `rule`，有新規定或新職缺就更新。屏科大查不到電機系，用智慧機電學士學位學程。
-   - 各校大學生都能申請的：青年發展署、學海計畫、國科會、企業競賽與實習。
+   - **各高中職和大專院校自己辦的**，每週都要查，不能只看公部門：
+     - 搜尋「高中職 營隊／體驗營／競賽 2027」加上科技大學、大學、電機系、電子系、資工系、機械系、應外系、推廣教育中心、招生處，也搜尋「高工 主辦 全國 競賽」。
+     - 高中職的公告欄會轉知各校公文，看最近一週的：民雄農工 https://www.mhvs.cyc.edu.tw/modules/tadnews/index.php 、永慶高中 https://www.ycsh.cyc.edu.tw/modules/tadnews/index.php 、https://www.fhehs.tp.edu.tw/category/news/ 、https://www.ccsh.tp.edu.tw/category/news/ 、https://www.nhush.tp.edu.tw/category/news/ 。
+     - 只收和電機電子、AI、機器人、英文、國際交流有關的，餐飲、醫護、商管、藝術不收。只限某縣市學生參加的，在 `who` 寫明。
+     - 盡量用主辦學校的頁面當 `url`；只找得到轉知公文時，在 `note` 寫明是哪一校轉知。公告裡的承辦人姓名、電話、信箱不要放進來。
 3. **每一筆都要打開公告原文核對**日期、資格、費用，不能只看搜尋摘要。抓網頁先用 curl（加上瀏覽器的 User-Agent），連不上再用 WebFetch。兩種都連不上的網站，沿用舊資料、不更新 `checked`，並在回報裡列出網域。民國年要換算（116 年＝2027）。
-4. 處理 `expectShort` 的項目：正式日期公布了就填 `deadline`、刪掉 `expectShort`／`expect`。這幾項優先查：電機電子群專題競賽、臺中英文菁英盃、台科大、北科大、雲科大、高科大交換、雲科大電機系實習、國科會大專生計畫。
-5. 還沒截止的舊項目，重看公告有沒有延期或改日期，並更新 `checked`。截止超過 30 天的移除；每年都辦的，把這屆日期寫進 `yearly`。
-6. 任一校公布新交換簡章時，核對 `toeic` 的分數，以及 `index.html` 裡台科大 60／20／20 和高科大、屏科大、雲科大的評分說明。
+4. 處理 `expectShort` 的項目：正式日期公布了就填 `deadline`、刪掉 `expectShort`／`expect`。優先查電機電子群專題競賽、臺中英文菁英盃。
+5. 還沒截止的舊項目一律保留，重看公告有沒有延期或改日期，並更新 `checked`。截止超過 30 天的移除；每年都辦的，把這屆日期寫進 `yearly`。
+6. 不要動 `uni`、`ability`、`toeic`、`path`。查資料時剛好看到大學的條件改了，寫在回報裡讓老師決定。
 7. 把 `updated` 改成今天，跑 `node check.js --links`，出現 OK 才算完成。連結 HTTP 403 多半是網站擋程式，用瀏覽器或 curl 再確認一次。
 8. 發布：只提交 `data.js`（以及流程有更動時的 `CLAUDE.md`），推送到 `main`。幾分鐘後用 curl 讀線上的 `data.js`，確認 `updated` 是今天。
 9. 回報：新增、移除、改日期的各有哪些，兩週內截止的有哪些，哪些查不到或不確定。
@@ -44,7 +45,8 @@
 - 日期未公布：`deadline: null`，加 `expectShort`（例如「約 7 月初」）和 `expect`（上一屆實際日期，寫明年份，不寫「去年」）。
 - 選填：`need`（門檻）、`fee`、`apply`、`rule`（完整規定的連結）、`note`（提醒）。
 - 高中職：`fields` 用 `ee`（電機電子）、`en`（英文）、`intl`（國際交流）。`kind` 用「比賽」「營隊」「計畫」。
-- 大學：`school` 用「台科大」「北科大」「雲科大」「高科大」「屏科大」「各校」；`kind` 用「交換」「實習」等，畫面靠這兩個字篩選；`prep` 必填，寫高中職現在能做的具體事。
+- 大學（老師要求修改時才用）：不放 `deadline`、`opens`、`rolling`、`expectShort`，改用 `season`（每年大約什麼時候）、`ref`（最近一次的實際日期，寫明年份）、`able`（以後要具備的能力）、`prep`（高中職現在能做的具體事）。`school` 用「台科大」「北科大」「雲科大」「高科大」「屏科大」「各校」；新的 `kind` 要加進 `index.html` 的 `GROUP`，不然不會顯示。
+- `ability`：五種實力各一筆，`future` 寫大學會用在哪裡，`now` 寫現在可以做什麼。
 - `skills` 只能用：英文檢定、英文表達、專題實作、程式與AI、團隊合作。兩頁靠這個互相連結。
 
 ## 規則

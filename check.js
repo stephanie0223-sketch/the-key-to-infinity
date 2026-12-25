@@ -17,12 +17,14 @@ for(const g of['hs','uni'])for(const x of D[g]){
   if(!/^https?:\/\//.test(x.url))e('網址格式錯誤');
   for(const k of['deadline','opens','ends','checked'])if(x[k]&&(!ISO.test(x[k])||!real(x[k])))e(k+' 日期格式錯誤');
   if(x.opens&&x.deadline&&x.opens>x.deadline)e('開放日晚於截止日');
-  if(!x.deadline&&!x.rolling&&!x.expectShort)e('沒有截止日時要填 rolling 或 expectShort');
+  if(g==='hs'&&!x.deadline&&!x.rolling&&!x.expectShort)e('沒有截止日時要填 rolling 或 expectShort');
   for(const s of x.skills||[])if(!SK.includes(s))e('未知實力標籤 '+s);
   if(g==='hs'&&!(x.fields||[]).every(f=>['ee','en','intl'].includes(f)))e('fields 錯誤');
-  if(g==='uni'){if(!['台科大','北科大','雲科大','高科大','屏科大','各校'].includes(x.school))e('school 錯誤');if(!x.prep)e('缺少 prep')}
+  if(g==='uni'){if(!['台科大','北科大','雲科大','高科大','屏科大','各校'].includes(x.school))e('school 錯誤');for(const k of['season','able','prep'])if(!x[k])e('缺少 '+k);for(const k of['deadline','opens','rolling','ends','expectShort'])if(k in x)e('大學項目不放 '+k+'，時間寫在 season 和 ref')}
   if(x.deadline&&now-new Date(x.deadline.length>10?x.deadline:x.deadline+'T23:59:59+08:00')>30*864e5)warn.push(`${x.id}: 截止超過 30 天，可移除`);
 }
+if(D.ability.map(a=>a.skill).join()!==SK.join())err.push('ability 要依序寫滿五種實力');
+if(D.uni.length<25)err.push('大學項目變少了，大學頁固定保留，老師要求才刪');
 for(const s of SK)if(!D.hs.some(x=>x.skills.includes(s)))err.push('高中職沒有能練「'+s+'」的項目');
 console.log(`高中職 ${D.hs.length} 筆，大學 ${D.uni.length} 筆，固定賽事 ${D.yearly.length} 筆，更新日 ${D.updated}`);
 (async()=>{
