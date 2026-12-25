@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Key to Infinity｜高中職・大學機會</title>
+<meta name="description" content="給高中職生與大學生的電機、英文競賽、營隊與海外交流機會，每週更新。">
+<meta name="theme-color" content="#faf8f5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--deep:#2f5a3e;--green:#4a7c59;--soft:#dcead9;--warm:#d4a574;--warm-ink:#7a4a17;--bg:#faf8f5;--ink:#26302a;--sub:#5b625d;--line:#e0ddd5;--alert:#a4482f}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;scroll-padding-top:72px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",Inter,"Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.2;font-weight:900}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;font-weight:900}
+h3{font-size:18px;line-height:1.45;font-weight:700}
+a{color:var(--green)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+.num{font-family:Inter,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+
+/* 入口：卡片堆 */
+#home{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:clip}
+.top{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;justify-content:space-between;width:100%;padding-block:16px 6px}
+.logo{width:46px;height:auto;flex:none;fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.top b,nav.bar a:first-child{font-family:Inter,"Noto Sans TC",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.top b{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--deep)}.top>span{font-size:14px}
+.stage{flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-areas:"intro deck" "mine deck";grid-template-rows:auto 1fr;gap:0 clamp(28px,6vw,88px);padding-block:clamp(10px,3vh,36px) 28px}
+.intro{grid-area:intro}
+.who{display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:32px;background:#ece6da}
+.who a{min-height:50px;padding:0 24px;display:flex;align-items:center;justify-content:center;border-radius:27px;font-weight:900;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.who a[aria-current]{background:var(--green);color:#fff}
+.intro h1{margin-top:clamp(16px,3.5vh,34px);font-size:clamp(30px,4vw,50px);line-height:1.2}
+.intro p{margin-top:10px;max-width:26em}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pick button{min-height:44px;padding:0 16px;border:1px solid #cdc5b5;border-radius:22px;background:#fff;font-weight:700;white-space:nowrap;flex:none}
+.pick button[aria-pressed=true]{background:#dfe9da;border-color:var(--green);color:var(--deep)}
+.deckbox{grid-area:deck;align-self:center}
+.deck{position:relative;height:clamp(390px,56vh,500px)}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;padding:24px;border-radius:20px;border:1px solid #d3dccb;background:#e6eee0;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .28s ease-out,opacity .28s;cursor:grab}
+.card.c1{background:#f5e8d5;border-color:#e4d2b6}.card.c2{background:#fff;border-color:#ddd6c8}
+.card h2{color:var(--deep)}
+.card.b1{transform:rotate(3deg) translate(8px,6px)}.card.b2{transform:rotate(-3.5deg) translate(-8px,10px)}
+.card.drag{transition:none;cursor:grabbing}
+.card .t{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.card .t b{font-weight:900}
+.card h2{margin-top:auto;font-size:clamp(28px,3vw,34px);line-height:1.32}
+.ph{display:inline-block;text-wrap:balance}
+.card h3{margin-top:12px;font-size:15px;font-weight:500}
+.card .w{margin-top:auto;padding-top:12px;border-top:1px solid #0003;font-size:15px;line-height:1.55}
+.card .w b{display:block}
+.card .w span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card>a{margin-top:6px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start;color:inherit;font-weight:900;text-underline-offset:4px}
+.card .stamp{position:absolute;top:58px;right:22px;padding:4px 14px;border-radius:8px;background:var(--green);color:#fff;font-weight:900;font-size:20px;transform:rotate(7deg);opacity:0}
+.do{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:26px}
+.do button{min-height:54px;border-radius:27px;border:1px solid #cdc5b5;background:#fff;font-weight:900;font-size:17px}
+.do .yes{background:var(--green);border-color:var(--green);color:#fff}
+.do button:active{transform:scale(.97)}
+.pos{margin-top:10px;text-align:center;font-size:14px}
+.mine{grid-area:mine;margin-top:clamp(24px,5vh,48px);max-width:480px;padding-top:16px;border-top:1px solid #d8d0c0}
+.mine h2{font-size:19px}.mine p{font-size:15px;margin-top:2px}
+.mine .go2{display:flex;flex-wrap:wrap;gap:0 22px}
+.mine a{display:inline-flex;align-items:center;min-height:44px;color:var(--deep);font-weight:700;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* 內頁 */
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;align-items:center;gap:4px;min-height:56px}
+nav.bar a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px}
+nav.bar a:first-child{gap:8px;font-weight:700;margin-right:auto;padding-left:0}
+nav.bar a:first-child{color:var(--deep)}nav.bar a[aria-current]{background:#dfe9da;color:var(--deep);font-weight:700}
+header.head{background:#f1ebdf;padding-block:clamp(28px,4vw,48px)}
+header.head p{margin-top:8px;max-width:42em}
+.item .hook{margin:2px 0 4px;font-size:clamp(20px,2.4vw,25px);line-height:1.35;font-weight:900;color:var(--deep);max-width:none}
+section{padding-block:clamp(26px,4vw,44px)}
+.tools{display:grid;gap:12px;margin-bottom:8px}
+.tools input{width:100%;max-width:420px;min-height:46px;padding:0 14px;border:1px solid #b9beb6;border-radius:8px;background:#fff;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.skill{min-height:44px;padding:0 16px;border:1px solid #b9beb6;border-radius:22px;background:#fff}
+.chips button[aria-pressed=true]{background:#dfe9da;border-color:var(--green);color:var(--deep);font-weight:700}
+.count{color:var(--sub);font-size:14px;margin-block:12px 4px}
+.item{display:grid;grid-template-columns:116px 1fr;gap:6px 24px;padding-block:22px;border-top:1px solid var(--line)}
+.when{font-size:14px;color:var(--sub);line-height:1.4}
+.when b{display:block;font-size:26px;line-height:1.15;color:var(--deep);font-weight:700}
+.when em{font-style:normal;font-weight:700;color:var(--green)}
+.hot .when b,.hot .when em{color:var(--alert)}
+.wait .when b{font-size:19px;color:var(--warm-ink)}.wait .when em{color:var(--warm-ink)}
+.over{opacity:.62}
+.org{color:var(--sub);font-size:14px}
+.item p{margin-top:6px;max-width:44em}
+dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);font-size:15px;max-width:48em;border:1px solid #cfd6cc;border-bottom:0;background:#fff}
+dt,dd{padding:9px 14px;border-bottom:1px solid #cfd6cc}
+dt{white-space:nowrap;font-weight:700;color:var(--deep);background:var(--soft);border-right:1px solid #cfd6cc}dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){dt,dd{padding:8px 10px}}
+dd ol{margin:0;padding-left:1.25em}dd ol li+li{margin-top:2px}dd span{display:block}dd a{font-weight:700;color:var(--green)}
+.prep{margin-top:12px!important;padding:10px 14px;background:var(--soft);border-radius:8px;font-size:15px}
+.note{font-size:14px;color:var(--warm-ink)}
+.acts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;align-items:center}
+.acts a,.acts button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.skill{font-size:14px;padding:0 14px;border-color:var(--green);color:var(--deep);text-decoration:none;display:inline-flex;align-items:center}
+.skill:hover{background:var(--soft)}
+.empty{padding:28px 0}
+
+/* 實力階梯 */
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.steps .barx{background:#e9e6de;border-radius:6px;overflow:hidden}
+.steps .barx i{display:flex;align-items:center;justify-content:flex-end;height:38px;padding-right:12px;background:#c9dbc4;color:var(--deep);font-style:normal;font-weight:700;border-radius:6px}
+.steps li:nth-child(3) .barx i,.steps li:nth-child(4) .barx i{background:#a9c6a6}
+.split{display:flex;height:64px;margin-top:16px;border-radius:8px;overflow:hidden;font-weight:700}
+.split div{display:grid;place-items:center;text-align:center;line-height:1.25;font-size:15px;padding:0 4px}
+.split div:nth-child(1){flex:60;background:#a9c6a6;color:var(--ink)}
+.split div:nth-child(2){flex:20;background:#f0dcc0;color:#33200a}
+.split div:nth-child(3){flex:20;background:var(--soft)}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}
+.path h3{padding-top:10px;border-top:4px solid var(--green)}
+.path ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.path li+li{margin-top:5px}
+.src{font-size:14px;color:var(--sub);margin-top:14px!important}
+.alt{background:#f0ede6}
+.year{list-style:none;padding:0;margin:14px 0 0}
+.year li{display:grid;grid-template-columns:116px 1fr;gap:2px 24px;padding-block:12px;border-top:1px solid #d8d4ca}
+.year b.num{color:var(--deep)}
+.year small{display:block;font-size:14px;color:var(--sub)}
+footer{background:#ece6da;color:var(--ink);padding-block:28px;font-size:14px}
+footer p+p{margin-top:6px}
+@media(max-width:760px){
+ .top{padding-block:12px 4px}.top b{font-size:19px}
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "deck" "mine";grid-template-rows:none;padding-block:6px 24px}
+ .who{display:grid}.who a{min-height:46px;padding:0 8px;font-size:16px}
+ .intro h1{margin-top:14px;font-size:27px}.intro p{display:none}
+ .pick{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding-inline:16px;scrollbar-width:none}
+ .deckbox{margin-top:18px}.deck{height:372px}.card{padding:20px}.card h2{font-size:28px}
+ .do{margin-top:22px}.mine{margin-top:26px}
+ .item,.year li{grid-template-columns:1fr}
+ .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+ .path{grid-template-columns:1fr}
+ nav.bar a{padding:0 9px}nav.bar .logo{width:34px}nav.bar a:first-child{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<main id="home" hidden>
+  <div class="top wrap"><b lang="en"><svg class="logo" viewBox="0 0 100 40" aria-hidden="true"><path d="M56.0 20.0L55.3 24.1L53.5 27.6L51.0 30.0L48.0 31.3L45.0 31.5L42.3 30.8L39.7 29.6L37.4 28.0L35.4 26.2L33.5 24.2L31.7 22.1L30.0 20.0L28.3 17.9L26.5 15.8L24.6 13.8L22.6 12.0L20.3 10.4L17.7 9.2L15.0 8.5L12.0 8.7L9.0 10.0L6.5 12.4L4.7 15.9L4.0 20.0L4.7 24.1L6.5 27.6L9.0 30.0L12.0 31.3L15.0 31.5L17.7 30.8L20.3 29.6L22.6 28.0L24.6 26.2L26.5 24.2L28.3 22.1L30.0 20.0L31.7 17.9L33.5 15.8L35.4 13.8L37.4 12.0L39.7 10.4L42.3 9.2L45.0 8.5L48.0 8.7L51.0 10.0L53.5 12.4L55.3 15.9Z M56 20H95V31M81 20V29"/></svg>The Key to Infinity</b><span>高中職・大學機會，<span class="num" data-updated></span> 更新</span></div>
+  <div class="stage wrap">
+    <div class="intro">
+      <nav class="who" aria-label="選擇身分"><a href="#home">我是高中職生</a><a href="#home/uni">我是大學生</a></nav>
+      <h1 id="hTitle"></h1>
+      <p id="hLead"></p>
+      <div class="pick" id="pick" role="group" aria-label="選主題"></div>
+    </div>
+    <div class="deckbox">
+      <div class="deck" id="deck"></div>
+      <div class="do" id="do"><button type="button" data-act="no">先跳過</button><button type="button" class="yes" data-act="yes">有興趣，收藏</button></div>
+      <p class="pos num" id="pos" aria-live="polite"></p>
+    </div>
+    <div class="mine">
+      <h2 id="mineTxt"></h2>
+      <p id="mineSub"></p>
+      <div class="go2"><a href="#hs" id="mineGo" data-view-fav>打開我的收藏</a><a id="allGo" href="#hs"></a></div>
+    </div>
+  </div>
+</main>
+
+<div id="inner" hidden>
+  <nav class="bar" aria-label="主選單"><div class="wrap"><a href="#home" lang="en"><svg class="logo" viewBox="0 0 100 40" aria-hidden="true"><path d="M56.0 20.0L55.3 24.1L53.5 27.6L51.0 30.0L48.0 31.3L45.0 31.5L42.3 30.8L39.7 29.6L37.4 28.0L35.4 26.2L33.5 24.2L31.7 22.1L30.0 20.0L28.3 17.9L26.5 15.8L24.6 13.8L22.6 12.0L20.3 10.4L17.7 9.2L15.0 8.5L12.0 8.7L9.0 10.0L6.5 12.4L4.7 15.9L4.0 20.0L4.7 24.1L6.5 27.6L9.0 30.0L12.0 31.3L15.0 31.5L17.7 30.8L20.3 29.6L22.6 28.0L24.6 26.2L26.5 24.2L28.3 22.1L30.0 20.0L31.7 17.9L33.5 15.8L35.4 13.8L37.4 12.0L39.7 10.4L42.3 9.2L45.0 8.5L48.0 8.7L51.0 10.0L53.5 12.4L55.3 15.9Z M56 20H95V31M81 20V29"/></svg>The Key to Infinity</a><a href="#hs">高中職</a><a href="#uni">大學生</a></div></nav>
+  <header class="head"><div class="wrap"><h1 id="title"></h1><p id="lead"></p></div></header>
+
+  <div id="uniTop" hidden>
+    <section class="wrap">
+      <h2>同樣申請交換，多益 750 分以上才拿得到台科大的獎學金</h2>
+      <p style="margin-top:6px">下面是兩校國際處公布的多益門檻。長條是分數佔滿分 990 的比例。</p>
+      <ol class="steps" id="steps"></ol>
+      <p class="src">這是校內最低門檻，個別姊妹校可能更高，有些學校不收多益，只收托福或雅思。</p>
+    </section>
+    <section class="alt"><div class="wrap">
+      <h2>台科大排志願時，外語成績就佔六成</h2>
+      <div class="split"><div>外語測驗<br>60%</div><div>成績<br>20%</div><div>課外<br>20%</div></div>
+      <p style="margin-top:14px">大學部的「成績」看班排名，課外表現看獲獎、證照、幹部、志工、全英語課程。高中職拿到的證照在這裡不計分，但練出來的英文、專題和上台能力會跟著你，到大學再拿一次成績會快很多。</p>
+      <p class="src">來源：<a href="https://www.oia.ntust.edu.tw/p/406-1060-151787,r1.php?Lang=zh-tw" target="_blank" rel="noopener">台科大 116-1 學期交換學生甄選簡章</a></p>
+    </div></section>
+    <section class="wrap">
+      <h2>從高一開始，可以這樣累積</h2>
+      <p style="margin-top:6px">這是依照上面的門檻整理的準備建議，不是學校規定。</p>
+      <div class="path" id="path"></div>
+    </section>
+  </div>
+
+  <section class="wrap" id="listSec">
+    <h2 id="listTitle"></h2>
+    <div class="tools" style="margin-top:14px">
+      <div class="chips" id="chips" role="group" aria-label="篩選"></div>
+      <input id="q" type="search" placeholder="搜尋，例如：半導體、簡報" aria-label="搜尋機會">
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </section>
+
+  <section class="alt" id="yearSec" hidden><div class="wrap">
+    <h2>每年固定會辦的比賽，先把時間空下來</h2>
+    <p style="margin-top:6px">日期是最近一屆的，下一屆請等正式公告。多數要由學校推派，有興趣先跟老師說。</p>
+    <ul class="year" id="year"></ul>
+  </div></section>
+
+  <footer><div class="wrap"><p>資料更新於 <span class="num" data-updated></span>。報名前請以主辦單位最新簡章為準。</p><p>Stephanie's English Lab</p></div></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.DATA,$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phr=s=>s.split(/(?<=，)/).map(p=>`<span class="ph">${esc(p)}</span>`).join('');
+const link=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const now=()=>new Date();
+const day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const T=s=>s?new Date(s.length>10?s:s+'T23:59:59+08:00'):null;
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const wk=d=>'日一二三四五六'[d.getDay()];
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('fav')||'[]'))}catch{}
+let view='hs',f='all',skill='',q='',want='';
+let who='hs',topic='all',at=0,deck=[];
+
+function state(x){
+  const e=T(x.deadline),o=T(x.opens?x.opens+'T00:00:00+08:00':null),n=now();
+  if(!e&&x.rolling)return x.ends&&T(x.ends)<n?{k:'over',s:4}:{k:'open',s:x.ends?1:1.5,e0:T(x.ends),left:99};
+  if(!e)return{k:'tba',s:3};
+  if(e<n)return{k:'over',s:4,e};
+  const left=Math.round((day(e)-day(n))/864e5);
+  return o&&o>n?{k:'later',s:2,e,o,left}:{k:'open',s:1,e,left};
+}
+const sorted=a=>a.map(x=>({x,t:state(x)})).sort((a,b)=>a.t.s-b.t.s||(a.t.e||a.t.e0||0)-(b.t.e||b.t.e0||0));
+const leftTxt=n=>n===0?'今天截止':n===1?'明天截止':`還有 ${n} 天`;
+
+const FIL={hs:[['all','全部'],['ee','電機電子'],['en','英文'],['比賽','比賽'],['營隊','營隊'],['intl','國際交流'],['fav','我的收藏']],
+ uni:[['all','全部'],['台科大','台科大'],['北科大','北科大'],['各校','各校都能申請'],['比賽','比賽'],['fav','我的收藏']]};
+const match=(x)=>(f==='all'||(f==='fav'?fav.has(x.id):x.kind===f||x.school===f||(x.fields||[]).includes(f)))
+  &&(!skill||(x.skills||[]).includes(skill))
+  &&(!q||JSON.stringify([x.title,x.org,x.desc,x.who,x.need,x.how,x.prep,x.skills]).toLowerCase().includes(q.toLowerCase()));
+
+function when(x,t){
+  if(t.k==='tba')return`<b>${esc(x.expectShort||'待公告')}</b><span>${esc(x.expect||'')}</span>`;
+  if(!t.e)return`<b style="font-size:19px">${esc(x.rolling)}</b><em>${t.k==='over'?'已截止':'開放中'}</em>`;
+  const b=`<b class="num">${md(t.e)}</b><span>星期${wk(t.e)}${x.deadline.length>10?' '+x.deadline.slice(11,16):''} 截止</span>`;
+  return b+(t.k==='over'?'<br><em>已截止</em>':t.k==='later'?`<br><em>${md(t.o)} 開放報名</em>`:`<br><em>${leftTxt(t.left)}</em>`);
+}
+function cal(x,t){
+  const p=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const n=new Date(t.e);n.setDate(n.getDate()+1);
+  return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'截止：'+x.title,dates:p(t.e)+'/'+p(n),details:x.url});
+}
+function row({x,t}){
+  const sp=a=>a.filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
+  const full=(d,s)=>`${d.getFullYear()}/${md(d)}（${wk(d)}）${s&&s.length>10?s.slice(11,16):''}`;
+  const time=t.e?(t.o?`報名：${full(t.o)} 到 ${full(t.e,x.deadline)}`:`報名截止：${full(t.e,x.deadline)}`):x.rolling?`報名：${x.rolling}`:`報名：${x.expectShort}（${x.expect||'日期未公布'}）`;
+  const game=x.kind==='比賽',a=(u,s)=>`<a href="${link(u)}" target="_blank" rel="noopener">${s}</a>`;
+  const d=[['參加條件',sp([x.who,x.need])],[game?'比賽辦法':x.kind==='營隊'?'活動辦法':'申請辦法',`<ol>${(x.how||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`],
+    ['日期時間',sp([time,x.date])],[game||view==='hs'?'獎金':'獎補助',sp([x.prize])],['費用',sp([x.fee])],['連結',a(x.url,'活動公告')+(x.apply&&t.k!=='over'?'　'+a(x.apply,'報名表'):'')]].filter(r=>r[1]);
+  const cls=t.k==='over'?'over':t.k==='tba'||t.k==='later'?'wait':t.left<=14?'hot':'';
+  return`<article class="item ${cls}" id="i-${esc(x.id)}"><div class="when">${when(x,t)}</div><div>
+   <span class="org">${esc(x.kind)}｜${esc(x.org)}</span>${x.hook?`<p class="hook">${phr(x.hook)}</p>`:''}<h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
+   <dl>${d.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+   ${x.prep?`<p class="prep"><b>高中職先準備：</b>${esc(x.prep)}</p>`:''}
+   ${x.note?`<p class="note">${esc(x.note)}</p>`:''}
+   ${(x.skills||[]).length?`<div class="skills" aria-label="${view==='hs'?'練到的實力':'去練這些實力'}">${x.skills.map(s=>`<a class="skill" href="#hs/${encodeURIComponent(s)}">${view==='hs'?'':'去練：'}${esc(s)}</a>`).join('')}</div>`:''}
+   <div class="acts">${t.e&&t.k!=='over'?`<a href="${esc(cal(x,t))}" target="_blank" rel="noopener">加到 Google 日曆</a>`:''}<button type="button" data-fav="${esc(x.id)}" aria-pressed="${fav.has(x.id)}">${fav.has(x.id)?'已收藏，點我取消':'收藏'}</button></div>
+  </div></article>`;
+}
+function list(){
+  const a=sorted(D[view].filter(match)),n=a.filter(r=>r.t.k==='open').length;
+  $('count').innerHTML=(skill?`正在看能練「${esc(skill)}」的機會。<a href="#hs">看全部</a>　`:'')+`共 ${a.length} 個，現在可以報名的有 ${n} 個`;
+  $('list').innerHTML=a.map(row).join('')||`<p class="empty">${f==='fav'?'還沒有收藏。看到有興趣的，點「收藏」就會出現在這裡。':'這個條件下目前沒有機會，換個條件看看。'}</p>`;
+  $('chips').innerHTML=FIL[view].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+}
+const TOPIC={hs:[['all','全部'],['ee','電機電子'],['en','英文'],['比賽','比賽'],['營隊','營隊']],uni:[['all','全部'],['台科大','台科大'],['北科大','北科大'],['各校','各校都能申請']]};
+const saveFav=()=>{try{localStorage.setItem('fav',JSON.stringify([...fav]))}catch{}};
+const tone=x=>who==='hs'?(x.fields[0]==='ee'?'c1':x.fields[0]==='intl'?'c2':''):(x.school==='台科大'?'c1':x.school==='各校'?'c2':'');
+function card({x,t},i){
+  const time=t.k==='later'?`${md(t.o)} 開放報名`:t.e?`${md(t.e)} 截止`:t.k==='tba'?`預計 ${x.expectShort}`:x.rolling;
+  const left=t.k==='open'&&t.e?leftTxt(t.left):'';
+  return`<article class="card ${tone(x)} ${i?'b'+i:''}" ${i?'aria-hidden="true" inert':''}>
+   <div class="t"><span>${left?`<b class="num">${left}</b>，`:''}<span class="num">${esc(time)}</span></span><span>${esc(x.school||x.kind)}</span></div>
+   <h2>${phr(x.hook||x.desc)}</h2><h3>${esc(x.title)}</h3>
+   <div class="w"><b>${who==='hs'?'誰能參加':'高中職先準備'}</b><span>${esc(who==='hs'?x.who:x.prep)}</span></div>
+   <a href="#${who}" data-go="${esc(x.id)}" draggable="false">看完整辦法</a><span class="stamp" aria-hidden="true"></span></article>`;
+}
+function home(){
+  const hs=who==='hs',n=D[who].filter(x=>state(x).k==='open').length;
+  $('home').classList.toggle('uni',!hs);
+  document.querySelectorAll('.who a').forEach((a,i)=>i===(hs?0:1)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('hTitle').innerHTML=phr(hs?`有 ${n} 個機會，你現在就能報名`:'大學的這些機會，高中職就能開始準備');
+  $('hLead').textContent=hs?'一張卡一個機會。有興趣就往右滑收藏，沒興趣往左滑。':'交換、實習、獎學金都有門檻。每張卡都寫了現在可以先練什麼。';
+  $('pick').innerHTML=TOPIC[who].map(([k,l])=>`<button type="button" data-topic="${k}" aria-pressed="${topic===k}">${l}</button>`).join('');
+  deck=sorted(D[who].filter(x=>topic==='all'||x.kind===topic||x.school===topic||(x.fields||[]).includes(topic))).filter(r=>r.t.k!=='over');
+  draw();
+}
+function mineBox(){
+  const hs=who==='hs',m=D[who].filter(x=>fav.has(x.id)),sk=[...new Set(m.flatMap(x=>x.skills))];
+  $('mineTxt').textContent=`我的收藏：${m.length} 個`;
+  $('mineSub').textContent=m.length?`${hs?'這些活動練得到':'想拿到這些機會，高中職先練'}：${sk.join('、')}`:'看到有興趣的就收藏，之後在這裡找得到。';
+}
+function draw(){
+  const end=at>=deck.length,m=D[who].filter(x=>fav.has(x.id)).length;
+  $('deck').innerHTML=end?`<article class="card" style="cursor:default"><h2 style="margin-top:0">這一疊看完了</h2><h3>${m?`你收藏了 ${m} 個。挑一個最快截止的，先看報名要準備什麼。`:'還沒有收藏也沒關係，換個主題再看看。'}</h3><a href="#home" data-again>從頭再看一次</a></article>`
+    :deck.slice(at,at+3).map(card).reverse().join('');
+  $('do').hidden=end;
+  if(!end){const s=fav.has(deck[at].x.id);$('do').lastElementChild.textContent=s?'已收藏，看下一個':'有興趣，收藏'}
+  $('pos').textContent=end?'':`第 ${at+1} 張，共 ${deck.length} 張`;
+  mineBox();
+  $('mineGo').hidden=!m;$('mineGo').href='#'+who;
+  $('allGo').href='#'+who;$('allGo').textContent=`看全部 ${D[who].length} 個的列表`;
+}
+let busy=false;
+function toss(yes){
+  if(busy||at>=deck.length)return;
+  const c=$('deck').lastElementChild,id=deck[at].x.id;
+  if(yes){fav.add(id);saveFav()}
+  const sk=deck[at].x.skills.join('、');
+  busy=true;c.classList.remove('drag');stamp(c,yes?1:-1);
+  c.style.transform=`translateX(${yes?115:-115}%) rotate(${yes?14:-14}deg)`;c.style.opacity=0;
+  setTimeout(()=>{busy=false;at++;draw();if(yes)$('pos').textContent=`已收藏，${who==='hs'?'練得到':'要先練'}：${sk}`},matchMedia('(prefers-reduced-motion:reduce)').matches?0:240);
+}
+function stamp(c,d){const s=c.querySelector('.stamp');if(s){s.textContent=d>0?'收藏':'跳過';s.style.opacity=Math.min(1,Math.abs(d))}}
+let g=null;
+$('deck').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!busy&&e.button===0&&at<deck.length&&c)g={c,x:e.clientX,y:e.clientY,d:0,on:false}});
+addEventListener('pointermove',e=>{
+  if(!g)return;g.d=e.clientX-g.x;
+  if(!g.on){if(Math.abs(g.d)<8||Math.abs(g.d)<Math.abs(e.clientY-g.y))return;g.on=true;g.c.classList.add('drag')}
+  g.c.style.transform=`translateX(${g.d}px) rotate(${g.d/22}deg)`;stamp(g.c,g.d/90);
+});
+let dragged=false;
+const drop=e=>{
+  if(!g)return;const{c,d,on}=g;g=null;if(!on)return;
+  dragged=true;setTimeout(()=>dragged=false,0);
+  if(e.type==='pointerup'&&Math.abs(d)>90)toss(d>0);else{c.classList.remove('drag');c.style.transform='';stamp(c,0)}
+};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+$('deck').addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation()}},true);
+function show(){
+  let[h,s]=location.hash.slice(1).split('/');
+  const isHome=h!=='hs'&&h!=='uni';
+  $('home').hidden=!isHome;$('inner').hidden=isHome;$('inner').className=h==='uni'?'isuni':'';
+  if(isHome){
+    const w=s==='uni'?'uni':'hs';if(w!==who){who=w;topic='all';at=0}
+    home();scrollTo(0,0);return;
+  }
+  if(h!==view||!s)f='all';
+  if(want){f=want;want=''}
+  view=h;q='';$('q').value='';
+  try{skill=h==='hs'&&s?decodeURIComponent(s):''}catch{skill=''}
+  if(skill)f='all';
+  document.querySelectorAll('nav.bar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const hs=h==='hs',open=sorted(D[h]).filter(r=>r.t.k==='open').length;
+  $('title').textContent=hs?`現在有 ${open} 個機會可以報名`:'想去交換，先看懂門檻';
+  $('lead').textContent=hs?'電機電子、英文的競賽與營隊，最快截止的排最前面。每一項都標了能練到什麼實力。':'以台科大、北科大為主，加上各校學生都能申請的計畫。每一項都寫了高中職可以先準備什麼。';
+  $('listTitle').textContent=hs?'依截止日排列':'大學階段的機會';
+  $('uniTop').hidden=hs;$('yearSec').hidden=!hs;
+  list();scrollTo(0,0);
+  if(skill)$('listSec').scrollIntoView();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-f],[data-fav],[data-go],[data-topic],[data-act],[data-again],[data-view-fav]');if(!b)return;
+  if(b.dataset.topic){topic=b.dataset.topic;at=0;home();document.querySelector(`[data-topic="${topic}"]`)?.focus();return}
+  if(b.dataset.act){toss(b.dataset.act==='yes');return}
+  if('again' in b.dataset){e.preventDefault();at=0;draw();return}
+  if('viewFav' in b.dataset){want='fav';return}
+  if(b.dataset.f){f=b.dataset.f;list()}
+  else if(b.dataset.fav){const i=b.dataset.fav;fav.has(i)?fav.delete(i):fav.add(i);saveFav();list();document.querySelector(`[data-fav="${CSS.escape(i)}"]`)?.focus()}
+  else{const i=b.dataset.go;setTimeout(()=>$('i-'+i)?.scrollIntoView(),60)}
+});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
+document.querySelectorAll('[data-updated]').forEach(e=>e.textContent=D.updated.replace(/-/g,'/'));
+$('steps').innerHTML=D.toeic.map(s=>`<li><div class="barx"><i class="num" style="width:${s.score/9.9}%">${s.score}</i></div><span><b>${esc(s.school)}</b>　${esc(s.unlock)}</span></li>`).join('');
+$('path').innerHTML=D.path.map(p=>`<div><h3>${esc(p.stage)}</h3><ul>${p.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+$('year').innerHTML=D.yearly.map(y=>`<li><b class="num">${esc(y.when)}</b><div><b>${esc(y.title)}</b><small>${esc(y.detail)}　<a href="${link(y.url)}" target="_blank" rel="noopener">看最近一屆</a></small></div></li>`).join('');
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
