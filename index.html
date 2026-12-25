@@ -180,7 +180,7 @@ footer p+p{margin-top:6px}
   <div id="uniTop" hidden>
     <section class="wrap">
       <h2>同樣申請交換，多益 750 分以上才拿得到台科大的獎學金</h2>
-      <p style="margin-top:6px">下面是兩校國際處公布的多益門檻。長條是分數佔滿分 990 的比例。</p>
+      <p style="margin-top:6px">下面是台科大和北科大國際處公布的多益門檻。長條是分數佔滿分 990 的比例。</p>
       <ol class="steps" id="steps"></ol>
       <p class="src">這是校內最低門檻，個別姊妹校可能更高，有些學校不收多益，只收托福或雅思。</p>
     </section>
@@ -188,6 +188,7 @@ footer p+p{margin-top:6px}
       <h2>台科大排志願時，外語成績就佔六成</h2>
       <div class="split"><div>外語測驗<br>60%</div><div>成績<br>20%</div><div>課外<br>20%</div></div>
       <p style="margin-top:14px">大學部的「成績」看班排名，課外表現看獲獎、證照、幹部、志工、全英語課程。高中職拿到的證照在這裡不計分，但練出來的英文、專題和上台能力會跟著你，到大學再拿一次成績會快很多。</p>
+      <p style="margin-top:14px"><b>其他學校怎麼算：</b>高科大看第一志願和專業合不合 50%、外語 30%、在校成績 20%。屏科大看語言 30%、在校成績 30%、讀書計畫 25%、自傳和其他表現 15%。雲科大先看門檻：學業 75 分以上或班排名前 50%，操行 80 分以上，外語達到對方學校標準。</p>
       <p class="src">來源：<a href="https://www.oia.ntust.edu.tw/p/406-1060-151787,r1.php?Lang=zh-tw" target="_blank" rel="noopener">台科大 116-1 學期交換學生甄選簡章</a></p>
     </div></section>
     <section class="wrap">
@@ -244,8 +245,8 @@ const sorted=a=>a.map(x=>({x,t:state(x)})).sort((a,b)=>a.t.s-b.t.s||(a.t.e||a.t.
 const leftTxt=n=>n===0?'今天截止':n===1?'明天截止':`還有 ${n} 天`;
 
 const FIL={hs:[['all','全部'],['ee','電機電子'],['en','英文'],['比賽','比賽'],['營隊','營隊'],['intl','國際交流'],['fav','我的收藏']],
- uni:[['all','全部'],['台科大','台科大'],['北科大','北科大'],['各校','各校都能申請'],['比賽','比賽'],['fav','我的收藏']]};
-const match=(x)=>(f==='all'||(f==='fav'?fav.has(x.id):x.kind===f||x.school===f||(x.fields||[]).includes(f)))
+ uni:[['all','全部'],['交換','交換'],['實習','實習'],['台科大','台科大'],['北科大','北科大'],['雲科大','雲科大'],['高科大','高科大'],['屏科大','屏科大'],['各校','各校都能申請'],['比賽','比賽'],['fav','我的收藏']]};
+const match=(x)=>(f==='all'||(f==='fav'?fav.has(x.id):x.kind.endsWith(f)||x.school===f||(x.fields||[]).includes(f)))
   &&(!skill||(x.skills||[]).includes(skill))
   &&(!q||JSON.stringify([x.title,x.org,x.desc,x.who,x.need,x.how,x.prep,x.skills]).toLowerCase().includes(q.toLowerCase()));
 
@@ -266,7 +267,7 @@ function row({x,t}){
   const time=t.e?(t.o?`報名：${full(t.o)} 到 ${full(t.e,x.deadline)}`:`報名截止：${full(t.e,x.deadline)}`):x.rolling?`報名：${x.rolling}`:`報名：${x.expectShort}（${x.expect||'日期未公布'}）`;
   const game=x.kind==='比賽',a=(u,s)=>`<a href="${link(u)}" target="_blank" rel="noopener">${s}</a>`;
   const d=[['參加條件',sp([x.who,x.need])],[game?'比賽辦法':x.kind==='營隊'?'活動辦法':'申請辦法',`<ol>${(x.how||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`],
-    ['日期時間',sp([time,x.date])],[game||view==='hs'?'獎金':'獎補助',sp([x.prize])],['費用',sp([x.fee])],['連結',a(x.url,'活動公告')+(x.apply&&t.k!=='over'?'　'+a(x.apply,'報名表'):'')]].filter(r=>r[1]);
+    ['日期時間',sp([time,x.date])],[game||view==='hs'?'獎金':'獎補助',sp([x.prize])],['費用',sp([x.fee])],['連結',a(x.url,'活動公告')+(x.rule?'　'+a(x.rule,'完整規定'):'')+(x.apply&&t.k!=='over'?'　'+a(x.apply,'報名表'):'')]].filter(r=>r[1]);
   const cls=t.k==='over'?'over':t.k==='tba'||t.k==='later'?'wait':t.left<=14?'hot':'';
   return`<article class="item ${cls}" id="i-${esc(x.id)}"><div class="when">${when(x,t)}</div><div>
    <span class="org">${esc(x.kind)}｜${esc(x.org)}</span>${x.hook?`<p class="hook">${phr(x.hook)}</p>`:''}<h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
@@ -283,11 +284,11 @@ function list(){
   $('list').innerHTML=a.map(row).join('')||`<p class="empty">${f==='fav'?'還沒有收藏。看到有興趣的，點「收藏」就會出現在這裡。':'這個條件下目前沒有機會，換個條件看看。'}</p>`;
   $('chips').innerHTML=FIL[view].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
 }
-const TOPIC={hs:[['all','全部'],['ee','電機電子'],['en','英文'],['比賽','比賽'],['營隊','營隊']],uni:[['all','全部'],['台科大','台科大'],['北科大','北科大'],['各校','各校都能申請']]};
+const TOPIC={hs:[['all','全部'],['ee','電機電子'],['en','英文'],['比賽','比賽'],['營隊','營隊']],uni:[['all','全部'],['交換','交換'],['實習','實習'],['台科大','台科大'],['北科大','北科大'],['雲科大','雲科大'],['高科大','高科大'],['屏科大','屏科大'],['各校','各校都能申請']]};
 const saveFav=()=>{try{localStorage.setItem('fav',JSON.stringify([...fav]))}catch{}};
 const tone=x=>who==='hs'?(x.fields[0]==='ee'?'c1':x.fields[0]==='intl'?'c2':''):(x.school==='台科大'?'c1':x.school==='各校'?'c2':'');
 function card({x,t},i){
-  const time=t.k==='later'?`${md(t.o)} 開放報名`:t.e?`${md(t.e)} 截止`:t.k==='tba'?`預計 ${x.expectShort}`:x.rolling;
+  const time=t.k==='later'?`${md(t.o)} 開放報名`:t.e?`${md(t.e)} 截止`:t.k==='tba'?(x.expectShort.startsWith('依')?'':'預計 ')+x.expectShort:x.rolling;
   const left=t.k==='open'&&t.e?leftTxt(t.left):'';
   return`<article class="card ${tone(x)} ${i?'b'+i:''}" ${i?'aria-hidden="true" inert':''}>
    <div class="t"><span>${left?`<b class="num">${left}</b>，`:''}<span class="num">${esc(time)}</span></span><span>${esc(x.school||x.kind)}</span></div>
@@ -302,7 +303,7 @@ function home(){
   $('hTitle').innerHTML=phr(hs?`有 ${n} 個機會，你現在就能報名`:'大學的這些機會，高中職就能開始準備');
   $('hLead').textContent=hs?'一張卡一個機會。有興趣就往右滑收藏，沒興趣往左滑。':'交換、實習、獎學金都有門檻。每張卡都寫了現在可以先練什麼。';
   $('pick').innerHTML=TOPIC[who].map(([k,l])=>`<button type="button" data-topic="${k}" aria-pressed="${topic===k}">${l}</button>`).join('');
-  deck=sorted(D[who].filter(x=>topic==='all'||x.kind===topic||x.school===topic||(x.fields||[]).includes(topic))).filter(r=>r.t.k!=='over');
+  deck=sorted(D[who].filter(x=>topic==='all'||x.kind.endsWith(topic)||x.school===topic||(x.fields||[]).includes(topic))).filter(r=>r.t.k!=='over');
   draw();
 }
 function mineBox(){
@@ -363,7 +364,7 @@ function show(){
   document.querySelectorAll('nav.bar a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const hs=h==='hs',open=sorted(D[h]).filter(r=>r.t.k==='open').length;
   $('title').textContent=hs?`現在有 ${open} 個機會可以報名`:'想去交換，先看懂門檻';
-  $('lead').textContent=hs?'電機電子、英文的競賽與營隊，最快截止的排最前面。每一項都標了能練到什麼實力。':'以台科大、北科大為主，加上各校學生都能申請的計畫。每一項都寫了高中職可以先準備什麼。';
+  $('lead').textContent=hs?'電機電子、英文的競賽與營隊，最快截止的排最前面。每一項都標了能練到什麼實力。':'台科大、北科大、雲科大、高科大、屏科大的交換和電機系實習，加上各校學生都能申請的計畫。每一項都寫了高中職可以先準備什麼。';
   $('listTitle').textContent=hs?'依截止日排列':'大學階段的機會';
   $('uniTop').hidden=hs;$('yearSec').hidden=!hs;
   list();scrollTo(0,0);

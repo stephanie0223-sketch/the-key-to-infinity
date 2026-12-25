@@ -12,7 +12,7 @@ for(const g of['hs','uni'])for(const x of D[g]){
   if(x.hook&&x.hook.length>24)e('hook 太長，最多 24 字');
   if(!Array.isArray(x.how)||!x.how.length)e('缺少 how（比賽辦法，要用陣列）');
   if(!x.date&&!x.deadline)e('缺少 date');
-  if(x.apply&&!/^https?:\/\//.test(x.apply))e('報名連結格式錯誤');
+  for(const k of['apply','rule'])if(x[k]&&!/^https?:\/\//.test(x[k]))e(k+' 連結格式錯誤');
   if(ids.has(x.id))e('id 重複');ids.add(x.id);
   if(!/^https?:\/\//.test(x.url))e('網址格式錯誤');
   for(const k of['deadline','opens','ends','checked'])if(x[k]&&(!ISO.test(x[k])||!real(x[k])))e(k+' 日期格式錯誤');
@@ -20,14 +20,14 @@ for(const g of['hs','uni'])for(const x of D[g]){
   if(!x.deadline&&!x.rolling&&!x.expectShort)e('沒有截止日時要填 rolling 或 expectShort');
   for(const s of x.skills||[])if(!SK.includes(s))e('未知實力標籤 '+s);
   if(g==='hs'&&!(x.fields||[]).every(f=>['ee','en','intl'].includes(f)))e('fields 錯誤');
-  if(g==='uni'){if(!['台科大','北科大','各校'].includes(x.school))e('school 錯誤');if(!x.prep)e('缺少 prep')}
+  if(g==='uni'){if(!['台科大','北科大','雲科大','高科大','屏科大','各校'].includes(x.school))e('school 錯誤');if(!x.prep)e('缺少 prep')}
   if(x.deadline&&now-new Date(x.deadline.length>10?x.deadline:x.deadline+'T23:59:59+08:00')>30*864e5)warn.push(`${x.id}: 截止超過 30 天，可移除`);
 }
 for(const s of SK)if(!D.hs.some(x=>x.skills.includes(s)))err.push('高中職沒有能練「'+s+'」的項目');
 console.log(`高中職 ${D.hs.length} 筆，大學 ${D.uni.length} 筆，固定賽事 ${D.yearly.length} 筆，更新日 ${D.updated}`);
 (async()=>{
   if(process.argv.includes('--links')){
-    const us=[...new Set([...D.hs,...D.uni,...D.yearly].flatMap(x=>[x.url,x.apply]).filter(Boolean))];
+    const us=[...new Set([...D.hs,...D.uni,...D.yearly].flatMap(x=>[x.url,x.apply,x.rule]).filter(Boolean))];
     await Promise.all(us.map(async u=>{try{const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0 Chrome/130'},signal:AbortSignal.timeout(25000)});if(!r.ok)warn.push(`連結 HTTP ${r.status}: ${u}`)}catch(e){warn.push(`連結打不開: ${u}`)}}));
     console.log(`已檢查 ${us.length} 個連結`);
   }
