@@ -20,7 +20,7 @@
    - 營隊：寒假前（11–1 月）找寒假營，4–6 月找暑假營。
    - **各高中職和大專院校自己辦的**，每週都要查，不能只看公部門：
      - 搜尋「高中職 營隊／體驗營／競賽 2027」加上科技大學、大學、電機系、電子系、資工系、機械系、應外系、推廣教育中心、招生處，也搜尋「高工 主辦 全國 競賽」。
-     - 高中職的公告欄會轉知各校公文，看最近一週的：民雄農工 https://www.mhvs.cyc.edu.tw/modules/tadnews/index.php 、永慶高中 https://www.ycsh.cyc.edu.tw/modules/tadnews/index.php 、https://www.fhehs.tp.edu.tw/category/news/ 、https://www.ccsh.tp.edu.tw/category/news/ 、https://www.nhush.tp.edu.tw/category/news/ 。
+     - 高中職的公告欄會轉知各校公文，看最近一週的：民雄農工 https://www.mhvs.cyc.edu.tw/student-affairs/ （舊的 modules/tadnews 網址已經失效）、永慶高中 https://www.ycsh.cyc.edu.tw/modules/tadnews/index.php 、https://www.fhehs.tp.edu.tw/category/news/ 、https://www.ccsh.tp.edu.tw/category/news/ 、https://www.nhush.tp.edu.tw/category/news/ 。
      - 只收和電機電子、AI、機器人、英文、國際交流有關的，餐飲、醫護、商管、藝術不收。只限某縣市學生參加的，在 `who` 寫明。
      - 盡量用主辦學校的頁面當 `url`；只找得到轉知公文時，在 `note` 寫明是哪一校轉知。公告裡的承辦人姓名、電話、信箱不要放進來。
 3. **每一筆都要打開公告原文核對**日期、資格、費用，不能只看搜尋摘要。抓網頁先用 curl（加上瀏覽器的 User-Agent），連不上再用 WebFetch。兩種都連不上的網站，沿用舊資料、不更新 `checked`，並在回報裡列出網域。民國年要換算（116 年＝2027）。
