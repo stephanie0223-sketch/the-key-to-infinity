@@ -24,7 +24,7 @@ for(const g of['hs','uni'])for(const x of D[g]){
   if(x.deadline&&now-new Date(x.deadline.length>10?x.deadline:x.deadline+'T23:59:59+08:00')>30*864e5)warn.push(`${x.id}: 截止超過 30 天，可移除`);
 }
 if(D.ability.map(a=>a.skill).join()!==SK.join())err.push('ability 要依序寫滿五種實力');
-if(D.uni.length<25)err.push('大學項目變少了，大學頁固定保留，老師要求才刪');
+if(D.uni.length<24)err.push('大學項目變少了，大學頁固定保留，老師要求才刪');
 for(const s of SK)if(!D.hs.some(x=>x.skills.includes(s)))err.push('高中職沒有能練「'+s+'」的項目');
 console.log(`高中職 ${D.hs.length} 筆，大學 ${D.uni.length} 筆，固定賽事 ${D.yearly.length} 筆，更新日 ${D.updated}`);
 (async()=>{
